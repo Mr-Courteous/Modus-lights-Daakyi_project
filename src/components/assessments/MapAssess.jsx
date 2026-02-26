@@ -12,6 +12,14 @@ import { analystAPI } from '../../services/api';
 import { useToast } from '../../hooks/use-toast';
 import WorkflowChevron from '../common/WorkflowChevron';
 import { fetchEngagementStatus } from '../../services/engagementStatus';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../ui/select';
+import { ChevronDown } from 'lucide-react';
 
 // ─── Status helpers ────────────────────────────────────────────────────────────
 const STATUS_STYLES = {
@@ -45,7 +53,6 @@ const MapAssess = () => {
   // ── Engagement ────────────────────────────────────────────────────────────
   const [assignedEngagements, setAssignedEngagements] = useState([]);
   const [selectedEng, setSelectedEng] = useState(null);
-  const [showEngPicker, setShowEngPicker] = useState(false);
   const [engStatus, setEngStatus] = useState(null);
 
   // ── Controls list (all controls for the engagement) ───────────────────────
@@ -154,7 +161,6 @@ const MapAssess = () => {
   const doSelectEngagement = (eng, shouldSave = true) => {
     setSelectedEng(eng);
     if (shouldSave) localStorage.setItem('currentEngagementId', eng.id);
-    setShowEngPicker(false);
     resetBulkWizard();
     loadEngagementData(eng.id);
     // fetch engagement status for chevron
@@ -380,69 +386,67 @@ const MapAssess = () => {
             </p>
           </div>
 
-          {/* Engagement pill */}
+          {/* Engagement Selector */}
           <div className="flex items-center gap-3 flex-wrap">
-            {selectedEng ? (
-              <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-4 py-2 shadow-sm">
-                <Building2 className="h-4 w-4 text-blue-600 shrink-0" />
-                <div>
-                  <p className="text-xs text-gray-500 leading-none">Engagement</p>
-                  <p className="text-sm font-semibold text-gray-900 leading-tight">{selectedEng.name}</p>
+            <Select
+              value={selectedEng?.id || ""}
+              onValueChange={(value) => {
+                const eng = assignedEngagements.find(e => e.id === value);
+                if (eng) doSelectEngagement(eng);
+              }}
+            >
+              <SelectTrigger className="w-[280px] bg-white border-gray-200 shadow-sm flex items-center gap-2 h-12 px-4 rounded-lg">
+                <Building2 className="h-5 w-5 text-blue-600 shrink-0" />
+                <div className="flex flex-col items-start overflow-hidden">
+                  <span className="text-[10px] text-gray-500 leading-none">Engagement</span>
+                  <SelectValue placeholder="Select Engagement" />
                 </div>
-                <Button size="sm" variant="ghost"
-                  className="ml-1 text-blue-600 hover:text-blue-800 px-2 py-0 h-auto text-xs"
-                  onClick={() => setShowEngPicker(true)}>
-                  Switch
-                </Button>
-              </div>
-            ) : (
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white" onClick={() => setShowEngPicker(true)}>
-                <Building2 className="h-4 w-4 mr-2" /> Select Engagement
-              </Button>
-            )}
+              </SelectTrigger>
+              <SelectContent>
+                {assignedEngagements.length === 0 ? (
+                  <SelectItem value="none" disabled>No engagements found</SelectItem>
+                ) : (
+                  assignedEngagements.map((eng) => (
+                    <SelectItem key={eng.id} value={eng.id}>
+                      <div className="flex flex-col">
+                        <span className="font-semibold text-sm">{eng.name}</span>
+                        <span className="text-[10px] text-gray-500">{eng.client_name} • {eng.framework}</span>
+                      </div>
+                    </SelectItem>
+                  ))
+                )}
+              </SelectContent>
+            </Select>
           </div>
         </div>
 
-        {/* ── Engagement Picker Modal ── */}
-        {showEngPicker && (
-          <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-            <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg">
-              <div className="flex items-center justify-between p-5 border-b">
-                <h2 className="text-base font-semibold text-gray-900">Select Engagement</h2>
-                <button onClick={() => setShowEngPicker(false)} className="text-gray-400 hover:text-gray-600">
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-              <div className="p-5 space-y-2 max-h-96 overflow-y-auto">
-                {assignedEngagements.length === 0 ? (
-                  <p className="text-sm text-gray-500 text-center py-6">No engagements assigned.</p>
-                ) : assignedEngagements.map(eng => {
-                  const isActive = selectedEng?.id === eng.id;
-                  return (
-                    <button key={eng.id} onClick={() => doSelectEngagement(eng)}
-                      className={`w-full text-left p-4 rounded-lg border transition-all duration-150 flex items-center justify-between group ${isActive ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-blue-300 hover:bg-gray-50'}`}>
-                      <div>
-                        <p className={`font-semibold text-sm ${isActive ? 'text-blue-700' : 'text-gray-900 group-hover:text-blue-600'}`}>{eng.name}</p>
-                        <p className="text-xs text-gray-500 mt-0.5">{eng.client_name} · {eng.framework}</p>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Badge className={`text-xs ${statusStyle(eng.status).cls}`}>{statusStyle(eng.status).label}</Badge>
-                        {isActive && <CheckCircle className="h-4 w-4 text-blue-600" />}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-            {/* Chevron showing mapping progress / steps */}
-            {selectedEng && (
-              <div className="mt-4">
+        {/* Chevron showing mapping progress / steps */}
+        {selectedEng && (
+          <div className="mb-6">
+            <Card className="bg-gradient-to-r from-blue-50 to-purple-50 border-blue-100 shadow-sm">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 bg-blue-100 rounded-lg">
+                      <Target className="h-5 w-5 text-blue-600" />
+                    </div>
+                    <div>
+                      <h2 className="font-semibold text-gray-900">{selectedEng.name}</h2>
+                      <p className="text-xs text-gray-500">{selectedEng.client_name} • {selectedEng.framework}</p>
+                    </div>
+                  </div>
+                  {engStatus && (
+                    <div className="flex items-center gap-6 text-sm text-gray-600">
+                      <span><strong className="text-blue-700">{engStatus.completion_percentage}%</strong> complete</span>
+                    </div>
+                  )}
+                </div>
                 <WorkflowChevron
-                  stages={[ ...STEPS.map(s => s.title), 'Submit' ]}
+                  stages={[...STEPS.map(s => s.title), 'Submit']}
                   activeIndex={(() => {
                     if (engStatus) {
-                      if (engStatus.completion_percentage === 100) return STEPS.length; // Submit/complete
-                      if (engStatus.inAuditorStage) return 4; // map to a later index
+                      if (engStatus.completion_percentage === 100) return STEPS.length;
+                      if (engStatus.inAuditorStage) return 4;
                       if (engStatus.aiRun) return 3;
                       if (engStatus.documentsFound) return 2;
                       if (engStatus.formsFound) return 1;
@@ -450,8 +454,8 @@ const MapAssess = () => {
                     return Math.max(0, Math.min(STEPS.length - 1, currentStep - 1));
                   })()}
                 />
-              </div>
-            )}
+              </CardContent>
+            </Card>
           </div>
         )}
 

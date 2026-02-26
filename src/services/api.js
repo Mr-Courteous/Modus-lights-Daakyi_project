@@ -3,7 +3,7 @@ export const saveAnalysisReview = (reviewData) => client.post('/api/ai-gap-analy
 import axios from 'axios';
 
 // Use frontend .env value for backend base URL
-const baseURL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8080';
+const baseURL = process.env.REACT_APP_BACKEND_URL;
 
 const client = axios.create({
   baseURL,

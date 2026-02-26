@@ -3,7 +3,7 @@ import AnalystSubmissionReviewer from '../auditor/AnalystSubmissionReviewer';
 import {
   Eye, CheckCircle, XCircle, MessageSquare, User,
   AlertTriangle, Loader2, RefreshCw, ClipboardList,
-  FileText, BarChart3, ChevronDown, ChevronUp, Bot,
+  FileText, BarChart3, ChevronDown, ChevronUp, Bot, Building2
 } from 'lucide-react';
 import WorkflowChevron from '../common/WorkflowChevron';
 import { fetchEngagementStatus } from '../../services/engagementStatus';
@@ -18,6 +18,13 @@ import { useAuth } from '../../context/AuthContext';
 import {
   auditorAPI, analystAPI, advancedAiAPI, aiGapAnalysisAPI,
 } from '../../services/api';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../ui/select';
 
 // ─── Status display helpers ───────────────────────────────────────────────────
 const STATUS_CFG = {
@@ -628,22 +635,37 @@ const ReviewState = () => {
               </Badge>
 
               {/* Engagement selector */}
-              <select
-                className="border border-gray-300 rounded-md px-3 py-1.5 text-sm bg-white shadow-sm"
+              <Select
                 value={selectedEngagementId}
-                onChange={e => {
-                  setSelectedEngagementId(e.target.value);
+                onValueChange={(value) => {
+                  setSelectedEngagementId(value);
                   setError(null);
                 }}
-                style={{ minWidth: 200 }}
               >
-                {engagements.length === 0 && <option value="">No engagements found</option>}
-                {engagements.map(e => (
-                  <option key={e.id} value={e.id}>
-                    {e.name || e.id}
-                  </option>
-                ))}
-              </select>
+                <SelectTrigger className="w-[280px] bg-white border-gray-300 shadow-sm flex items-center gap-2 h-12 px-4 rounded-lg">
+                  <Building2 className="h-4 w-4 text-blue-600 shrink-0" />
+                  <div className="flex flex-col items-start overflow-hidden">
+                    <span className="text-[10px] text-gray-500 leading-none">Engagement</span>
+                    <SelectValue placeholder="Select engagement" />
+                  </div>
+                </SelectTrigger>
+                <SelectContent>
+                  {engagements.length === 0 ? (
+                    <SelectItem value="none" disabled>No engagements found</SelectItem>
+                  ) : (
+                    engagements.map((e) => (
+                      <SelectItem key={e.id} value={e.id}>
+                        <div className="flex flex-col">
+                          <span className="font-medium text-sm">{e.name || e.id}</span>
+                          {e.client_name && (
+                            <span className="text-[10px] text-gray-500">{e.client_name} • {e.framework}</span>
+                          )}
+                        </div>
+                      </SelectItem>
+                    ))
+                  )}
+                </SelectContent>
+              </Select>
 
               <Button
                 variant="outline"
@@ -709,7 +731,7 @@ const ReviewState = () => {
             {/* Chevron showing engagement stages derived from backend */}
             <div className="px-4 pb-4">
               <WorkflowChevron
-                stages={[ 'Planning', 'Intake', 'Evidence', 'Analysis', 'Auditor Review', 'Completed' ]}
+                stages={['Planning', 'Intake', 'Evidence', 'Analysis', 'Auditor Review', 'Completed']}
                 activeIndex={(() => {
                   const s = engStatus;
                   if (!s) return 0;
