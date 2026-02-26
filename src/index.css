@@ -1,0 +1,1000 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* DAAKYI CompaaS Color System */
+:root {
+  /* DAAKYI Brand Colors */
+  --daakyi-primary: #2563EB;
+  --daakyi-primary-hover: #1D4ED8;
+  --daakyi-primary-light: #3B82F6;
+  --daakyi-primary-dark: #1E40AF;
+  --daakyi-primary-focus: rgba(37, 99, 235, 0.2);
+  
+  --daakyi-secondary: #6B7280;  /* Updated for WCAG 2.1 AA compliance */
+  --daakyi-secondary-hover: #5B6470;
+  --daakyi-secondary-light: #9CA3AF;
+  --daakyi-secondary-dark: #4B5563;
+  --daakyi-secondary-focus: rgba(107, 114, 128, 0.2);
+  
+  --daakyi-accent: #16A34A;
+  --daakyi-accent-hover: #15803D;
+  --daakyi-accent-light: #22C55E;
+  --daakyi-accent-dark: #166534;
+  --daakyi-accent-focus: rgba(22, 163, 74, 0.2);
+  
+  --daakyi-background: #FAFAFA;
+  --daakyi-background-alt: #F9FAFB;
+  --daakyi-background-card: #FFFFFF;
+  --daakyi-background-hover: rgba(249, 250, 251, 0.8);
+  
+  --daakyi-error: #EF4444;
+  --daakyi-error-hover: #DC2626;
+  --daakyi-error-light: #F87171;
+  --daakyi-error-dark: #B91C1C;
+  --daakyi-error-focus: rgba(239, 68, 68, 0.2);
+  
+  --daakyi-text: #0F172A;
+  --daakyi-text-secondary: #374151;
+  --daakyi-text-muted: #6B7280;
+  --daakyi-text-light: #9CA3AF;
+  
+  --daakyi-border: #E5E7EB;
+  --daakyi-border-light: #F3F4F6;
+  --daakyi-border-hover: #D1D5DB;
+  --daakyi-shadow: rgba(15, 23, 42, 0.1);
+  --daakyi-shadow-hover: rgba(15, 23, 42, 0.15);
+  
+  --daakyi-success: #16A34A;
+  --daakyi-success-light: rgba(22, 163, 74, 0.1);
+  --daakyi-warning: #F59E0B;
+  --daakyi-warning-light: rgba(245, 158, 11, 0.1);
+  --daakyi-info: #2563EB;
+  --daakyi-info-light: rgba(37, 99, 235, 0.1);
+  
+  /* Interactive State Variables */
+  --daakyi-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --daakyi-transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --daakyi-transition-slow: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Gradient Definitions */
+  --daakyi-gradient-primary: linear-gradient(135deg, var(--daakyi-primary) 0%, var(--daakyi-primary-light) 100%);
+  --daakyi-gradient-success: linear-gradient(135deg, var(--daakyi-success) 0%, var(--daakyi-accent-light) 100%);
+  --daakyi-gradient-subtle: linear-gradient(135deg, var(--daakyi-background-card) 0%, var(--daakyi-background-alt) 100%);
+
+  /* Z-Index Scale */
+  --daakyi-z-dropdown: 1000;
+  --daakyi-z-sticky: 1020;
+  --daakyi-z-modal: 1030;
+  --daakyi-z-popover: 1040;
+  --daakyi-z-tooltip: 1050;
+  
+  /* shadcn/ui compatible variables mapped to DAAKYI colors */
+  --background: 0 0% 98%;  /* #FAFAFA */
+  --foreground: 215 25% 12%;  /* #0F172A */
+  --card: 0 0% 100%;  /* #FFFFFF */
+  --card-foreground: 215 25% 12%;  /* #0F172A */
+  --popover: 0 0% 100%;
+  --popover-foreground: 215 25% 12%;
+  --primary: 217 91% 60%;  /* #2563EB */
+  --primary-foreground: 0 0% 98%;
+  --secondary: 210 40% 65%;  /* Updated to match fixed color contrast */
+  --secondary-foreground: 215 25% 12%;
+  --muted: 210 40% 98%;
+  --muted-foreground: 215 13% 65%;
+  --accent: 142 76% 36%;  /* #16A34A */
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 84% 60%;  /* #EF4444 */
+  --destructive-foreground: 0 0% 98%;
+  --border: 214 32% 91%;  /* #E5E7EB */
+  --input: 214 32% 91%;
+  --ring: 217 91% 60%;
+  --chart-1: 217 91% 60%;
+  --chart-2: 142 76% 36%;
+  --chart-3: 210 40% 85%;
+  --chart-4: 39 91% 49%;
+  --chart-5: 0 84% 60%;
+  --radius: 0.5rem;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+        "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+        "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--daakyi-background);
+    color: var(--daakyi-text);
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+        monospace;
+}
+
+/* =====================================
+   DAAKYI INTERACTIVE COMPONENT SYSTEM
+   ===================================== */
+
+/* Button Component System */
+.daakyi-btn {
+  @apply inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+
+.daakyi-btn:focus-visible {
+  ring-color: var(--daakyi-primary-focus);
+}
+
+/* Button Sizes */
+.daakyi-btn-sm {
+  @apply px-3 py-1.5 text-sm;
+}
+
+.daakyi-btn-md {
+  @apply px-4 py-2 text-sm;
+}
+
+.daakyi-btn-lg {
+  @apply px-6 py-3 text-base;
+}
+
+/* Button Variants */
+.daakyi-btn-primary {
+  background-color: var(--daakyi-primary);
+  color: white;
+  box-shadow: 0 1px 3px 0 var(--daakyi-shadow);
+}
+
+.daakyi-btn-primary:hover:not(:disabled) {
+  background-color: var(--daakyi-primary-hover);
+  box-shadow: 0 4px 12px 0 rgba(37, 99, 235, 0.25);
+  transform: translateY(-1px);
+}
+
+.daakyi-btn-primary:active:not(:disabled) {
+  background-color: var(--daakyi-primary-dark);
+  transform: translateY(0);
+  box-shadow: 0 1px 3px 0 var(--daakyi-shadow);
+}
+
+.daakyi-btn-secondary {
+  background-color: var(--daakyi-background-card);
+  color: var(--daakyi-text-secondary);
+  border-color: var(--daakyi-border);
+  box-shadow: 0 1px 3px 0 var(--daakyi-shadow);
+}
+
+.daakyi-btn-secondary:hover:not(:disabled) {
+  background-color: var(--daakyi-background-alt);
+  border-color: var(--daakyi-border-hover);
+  color: var(--daakyi-text);
+  box-shadow: 0 2px 6px 0 var(--daakyi-shadow);
+}
+
+.daakyi-btn-secondary:active:not(:disabled) {
+  background-color: var(--daakyi-background);
+}
+
+.daakyi-btn-success {
+  background-color: var(--daakyi-success);
+  color: white;
+  box-shadow: 0 1px 3px 0 var(--daakyi-shadow);
+}
+
+.daakyi-btn-success:hover:not(:disabled) {
+  background-color: var(--daakyi-accent-hover);
+  box-shadow: 0 4px 12px 0 rgba(22, 163, 74, 0.25);
+  transform: translateY(-1px);
+}
+
+.daakyi-btn-error {
+  background-color: var(--daakyi-error);
+  color: white;
+  box-shadow: 0 1px 3px 0 var(--daakyi-shadow);
+}
+
+.daakyi-btn-error:hover:not(:disabled) {
+  background-color: var(--daakyi-error-hover);
+  box-shadow: 0 4px 12px 0 rgba(239, 68, 68, 0.25);
+  transform: translateY(-1px);
+}
+
+.daakyi-btn-ghost {
+  background-color: transparent;
+  color: var(--daakyi-text-secondary);
+}
+
+.daakyi-btn-ghost:hover:not(:disabled) {
+  background-color: var(--daakyi-background-hover);
+  color: var(--daakyi-text);
+}
+
+/* Interactive Icon Component System */
+.daakyi-icon {
+  @apply transition-all duration-200 cursor-pointer;
+  color: var(--daakyi-text-muted);
+}
+
+.daakyi-icon:hover {
+  color: var(--daakyi-primary);
+  transform: scale(1.1);
+}
+
+.daakyi-icon:active {
+  transform: scale(0.95);
+}
+
+.daakyi-icon-interactive {
+  @apply p-2 rounded-lg transition-all duration-200;
+  background-color: transparent;
+}
+
+.daakyi-icon-interactive:hover {
+  background-color: var(--daakyi-primary-light);
+  color: var(--daakyi-primary);
+}
+
+.daakyi-icon-interactive:active {
+  background-color: var(--daakyi-primary-focus);
+}
+
+/* Loading States */
+.daakyi-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--daakyi-background-alt) 25%,
+    var(--daakyi-background-hover) 50%,
+    var(--daakyi-background-alt) 75%
+  );
+  background-size: 200% 100%;
+  animation: daakyi-shimmer 1.5s infinite;
+}
+
+@keyframes daakyi-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.daakyi-spinner {
+  @apply animate-spin rounded-full border-2 border-solid;
+  border-color: var(--daakyi-primary) transparent var(--daakyi-primary) transparent;
+}
+
+.daakyi-pulse {
+  animation: daakyi-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes daakyi-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+/* Form Component States */
+.daakyi-input {
+  @apply w-full px-3 py-2 border rounded-lg transition-all duration-200 focus:outline-none focus:ring-2;
+  background-color: var(--daakyi-background-card);
+  border-color: var(--daakyi-border);
+  color: var(--daakyi-text);
+}
+
+.daakyi-input:focus {
+  border-color: var(--daakyi-primary);
+  ring-color: var(--daakyi-primary-focus);
+}
+
+.daakyi-input:hover:not(:focus) {
+  border-color: var(--daakyi-border-hover);
+}
+
+.daakyi-input.error {
+  border-color: var(--daakyi-error);
+  background-color: var(--daakyi-error-light);
+}
+
+.daakyi-input.error:focus {
+  ring-color: var(--daakyi-error-focus);
+}
+
+/* Card Component States */
+.daakyi-card {
+  @apply rounded-lg border transition-all duration-200;
+  background-color: var(--daakyi-background-card);
+  border-color: var(--daakyi-border);
+  box-shadow: 0 1px 3px 0 var(--daakyi-shadow);
+}
+
+.daakyi-card:hover {
+  border-color: var(--daakyi-primary);
+  box-shadow: 0 4px 12px 0 rgba(37, 99, 235, 0.15);
+  transform: translateY(-2px);
+}
+
+.daakyi-card.interactive:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px 0 var(--daakyi-shadow);
+}
+
+/* Tooltip Component */
+.daakyi-tooltip {
+  @apply absolute z-50 px-2 py-1 text-xs rounded shadow-lg pointer-events-none;
+  background-color: var(--daakyi-text);
+  color: var(--daakyi-background-card);
+  z-index: var(--daakyi-z-tooltip);
+  animation: daakyi-tooltip-fade-in 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes daakyi-tooltip-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Notification System */
+.daakyi-notification {
+  @apply flex items-start space-x-3 p-4 rounded-lg border shadow-lg;
+  background-color: var(--daakyi-background-card);
+  border-color: var(--daakyi-border);
+  animation: daakyi-slide-in 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.daakyi-notification.success {
+  border-left: 4px solid var(--daakyi-success);
+  background-color: var(--daakyi-success-light);
+}
+
+.daakyi-notification.error {
+  border-left: 4px solid var(--daakyi-error);
+  background-color: rgba(239, 68, 68, 0.05);
+}
+
+.daakyi-notification.warning {
+  border-left: 4px solid var(--daakyi-warning);
+  background-color: var(--daakyi-warning-light);
+}
+
+.daakyi-notification.info {
+  border-left: 4px solid var(--daakyi-info);
+  background-color: var(--daakyi-info-light);
+}
+
+@keyframes daakyi-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Utility Classes */
+.daakyi-focus-ring {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+  ring-color: var(--daakyi-primary-focus);
+}
+
+.daakyi-transition {
+  transition: var(--daakyi-transition);
+}
+
+.daakyi-transition-fast {
+  transition: var(--daakyi-transition-fast);
+}
+
+.daakyi-transition-slow {
+  transition: var(--daakyi-transition-slow);
+}
+
+/* =====================================
+   THEME SYSTEM
+   ===================================== */
+
+/* Theme transition for smooth theme changes */
+.daakyi-theme-transition,
+.daakyi-theme-transition *,
+.daakyi-theme-transition *:before,
+.daakyi-theme-transition *:after {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease !important;
+  transition-delay: 0s !important;
+}
+
+/* Theme-aware component variants */
+[data-theme="light"] .daakyi-theme-aware {
+  /* Light theme specific styles */
+}
+
+[data-theme="dark"] .daakyi-theme-aware {
+  /* Dark theme specific styles */
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --daakyi-border: #000000;
+    --daakyi-text-muted: #2D3748;
+    --daakyi-shadow: rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .daakyi-transition,
+  .daakyi-transition-fast,
+  .daakyi-transition-slow,
+  .daakyi-theme-transition,
+  .daakyi-theme-transition *,
+  .daakyi-theme-transition *:before,
+  .daakyi-theme-transition *:after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Focus visible improvements */
+.daakyi-focus-ring:focus-visible {
+  outline: 2px solid var(--daakyi-primary);
+  outline-offset: 2px;
+}
+
+/* =====================================
+   MOBILE OPTIMIZATION SYSTEM
+   ===================================== */
+
+/* Touch Target Optimization - Ensure 44x44px minimum */
+.daakyi-touch-target {
+  min-height: 44px;
+  min-width: 44px;
+  @apply flex items-center justify-center;
+}
+
+.daakyi-touch-target.small {
+  min-height: 36px;
+  min-width: 36px;
+}
+
+/* Mobile Navigation Enhancements */
+.daakyi-mobile-nav {
+  @apply lg:hidden fixed inset-0 z-50;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.daakyi-mobile-nav-panel {
+  @apply w-80 max-w-full h-full shadow-2xl transform transition-transform duration-300 ease-in-out;
+  background-color: var(--daakyi-background-card);
+  border-right: 1px solid var(--daakyi-border);
+}
+
+.daakyi-mobile-nav-panel.open {
+  transform: translateX(0);
+}
+
+.daakyi-mobile-nav-panel.closed {
+  transform: translateX(-100%);
+}
+
+/* Mobile Dashboard Cards */
+.daakyi-mobile-card {
+  @apply p-4 rounded-xl shadow-sm border;
+  background-color: var(--daakyi-background-card);
+  border-color: var(--daakyi-border);
+  min-height: 100px;
+}
+
+.daakyi-mobile-card:active {
+  transform: scale(0.98);
+  transition: transform 0.1s ease-in-out;
+}
+
+.daakyi-mobile-card-grid {
+  @apply grid gap-4;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .daakyi-mobile-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .daakyi-mobile-card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Mobile Modal Handling */
+.daakyi-mobile-modal {
+  @apply fixed inset-0 z-50 p-4;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.daakyi-mobile-modal-content {
+  @apply w-full max-w-lg mx-auto mt-8 rounded-xl shadow-2xl max-h-[90vh] overflow-y-auto;
+  background-color: var(--daakyi-background-card);
+}
+
+@media (max-width: 640px) {
+  .daakyi-mobile-modal-content {
+    @apply mt-4 mx-2 max-h-[95vh];
+  }
+}
+
+/* Mobile Table Handling */
+.daakyi-mobile-table-container {
+  @apply overflow-x-auto -mx-4 px-4;
+}
+
+.daakyi-mobile-table {
+  @apply min-w-full;
+  min-width: 640px; /* Ensure minimum width for table layout */
+}
+
+/* Card conversion for very small screens */
+@media (max-width: 640px) {
+  .daakyi-mobile-table-card {
+    @apply block rounded-lg shadow-sm border mb-4 p-4;
+    background-color: var(--daakyi-background-card);
+    border-color: var(--daakyi-border);
+  }
+  
+  .daakyi-mobile-table-card .table-row {
+    @apply block border-0 mb-2 last:mb-0;
+  }
+  
+  .daakyi-mobile-table-card .table-cell {
+    @apply block text-sm py-1 border-0;
+  }
+  
+  .daakyi-mobile-table-card .table-cell::before {
+    content: attr(data-label) ": ";
+    @apply font-medium;
+    color: var(--daakyi-text-secondary);
+  }
+}
+
+/* Mobile Authentication Pages */
+.daakyi-mobile-auth {
+  @apply min-h-screen flex items-center justify-center p-4;
+  background-color: var(--daakyi-background);
+}
+
+.daakyi-mobile-auth-content {
+  @apply w-full max-w-md mx-auto;
+}
+
+.daakyi-mobile-auth-card {
+  @apply rounded-xl shadow-lg border p-6;
+  background-color: var(--daakyi-background-card);
+  border-color: var(--daakyi-border);
+}
+
+/* Mobile Form Enhancements */
+.daakyi-mobile-form-group {
+  @apply mb-4;
+}
+
+.daakyi-mobile-form-input {
+  @apply w-full px-4 py-3 text-base rounded-lg border transition-all duration-200;
+  background-color: var(--daakyi-background);
+  border-color: var(--daakyi-border);
+  color: var(--daakyi-text);
+  min-height: 48px; /* Ensure good touch target */
+}
+
+.daakyi-mobile-form-input:focus {
+  border-color: var(--daakyi-primary);
+  box-shadow: 0 0 0 2px var(--daakyi-primary-focus);
+}
+
+.daakyi-mobile-form-button {
+  @apply w-full py-3 px-4 text-base font-medium rounded-lg transition-all duration-200;
+  min-height: 48px;
+}
+
+/* Mobile Spacing System */
+.daakyi-mobile-section {
+  @apply px-4 py-6;
+}
+
+@media (min-width: 640px) {
+  .daakyi-mobile-section {
+    @apply px-6 py-8;
+  }
+}
+
+@media (min-width: 1024px) {
+  .daakyi-mobile-section {
+    @apply px-8 py-12;
+  }
+}
+
+/* Mobile Typography */
+.daakyi-mobile-heading {
+  @apply text-2xl font-bold mb-4;
+  color: var(--daakyi-text);
+  line-height: 1.2;
+}
+
+@media (min-width: 640px) {
+  .daakyi-mobile-heading {
+    @apply text-3xl mb-6;
+  }
+}
+
+.daakyi-mobile-subheading {
+  @apply text-lg font-medium mb-2;
+  color: var(--daakyi-text-secondary);
+}
+
+/* Mobile Icon Sizes */
+.daakyi-mobile-icon {
+  @apply w-6 h-6;
+}
+
+.daakyi-mobile-icon.large {
+  @apply w-8 h-8;
+}
+
+/* Mobile Safe Areas */
+.daakyi-mobile-safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.daakyi-mobile-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.daakyi-mobile-safe-left {
+  padding-left: env(safe-area-inset-left);
+}
+
+.daakyi-mobile-safe-right {
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Mobile Scroll Lock */
+.daakyi-mobile-scroll-lock {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Mobile Haptic Feedback Simulation */
+.daakyi-mobile-haptic:active {
+  transform: scale(0.95);
+  transition: transform 0.1s ease-in-out;
+}
+
+/* Mobile Loading States */
+.daakyi-mobile-loading-overlay {
+  @apply fixed inset-0 flex items-center justify-center z-50;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.daakyi-mobile-loading-spinner {
+  @apply w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* DAAKYI Utility Classes */
+.daakyi-primary {
+  @apply bg-blue-600 text-white;
+}
+
+.daakyi-primary-hover {
+  @apply hover:bg-blue-700;
+}
+
+.daakyi-secondary {
+  @apply bg-gray-300 text-gray-900;
+}
+
+.daakyi-accent {
+  @apply bg-green-600 text-white;
+}
+
+.daakyi-text-primary {
+  @apply text-slate-900;
+}
+
+.daakyi-text-secondary {
+  @apply text-gray-700;
+}
+
+.daakyi-text-muted {
+  @apply text-gray-500;
+}
+
+.daakyi-border {
+  @apply border-gray-200;
+}
+
+.daakyi-card {
+  @apply bg-white border border-gray-200 rounded-lg shadow-sm;
+}
+
+.daakyi-gradient-primary {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+}
+
+.daakyi-gradient-success {
+  background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+}
+
+/* ========== ACCESSIBILITY ENHANCEMENTS ========== */
+
+/* Enhanced Focus Indicators - WCAG 2.1 AA Compliant */
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--daakyi-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* High contrast focus for interactive elements */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible,
+[role="link"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--daakyi-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+/* Skip links for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--daakyi-primary);
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 4px;
+  z-index: 9999;
+  font-weight: 600;
+  transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* Screen Reader Only Content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Improved touch targets for mobile accessibility - minimum 44x44px */
+@media (max-width: 768px) {
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [role="link"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Ensure adequate spacing between touch targets */
+  .touch-target-spacing > * {
+    margin: 8px;
+  }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --daakyi-text: #000000;
+    --daakyi-background: #ffffff;
+    --daakyi-border: #000000;
+    --daakyi-primary: #0000ff;
+  }
+  
+  button,
+  .btn {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Error and validation states for forms */
+.form-error,
+[aria-invalid="true"] {
+  border-color: var(--daakyi-error) !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+
+.form-error-message {
+  color: var(--daakyi-error);
+  font-size: 0.875rem;
+  margin-top: 4px;
+}
+
+/* Live region styling for dynamic content announcements */
+[aria-live] {
+  position: relative;
+}
+
+[aria-live="assertive"] {
+  font-weight: 600;
+}
+
+/* Enhanced button and interactive element states */
+.interactive-element {
+  transition: all 0.2s ease-in-out;
+}
+
+.interactive-element:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.interactive-element:active {
+  transform: translateY(0);
+}
+
+/* Progress bar accessibility */
+.progress-bar {
+  position: relative;
+}
+
+.progress-bar::after {
+  content: attr(aria-valuenow) "%";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--daakyi-text);
+}
+
+/* Ensure proper color contrast for badges and status indicators */
+.badge,
+.status-indicator {
+  font-weight: 600;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+}
+
+/* ARIA live region for status updates */
+.status-update {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Phase 2B: Enhanced Evidence Collection & Workflow Management Animations */
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Evidence workflow status indicators */
+.evidence-status-indicator {
+  position: relative;
+  overflow: hidden;
+}
+
+.evidence-status-indicator::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.evidence-status-indicator:hover::before {
+  left: 100%;
+}
+
+/* Notification toast animations */
+.toast-enter {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.toast-enter-active {
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 300ms ease-out, opacity 300ms ease-out;
+}
+
+.toast-exit {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.toast-exit-active {
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 300ms ease-in, opacity 300ms ease-in;
+}
